@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Year 6 ICT Revision Lab</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f1233;--card:#1b1f4f;--card2:#242a66;--ink:#f4f6ff;--mut:#aab2e6;--a:#ffd23f;--b:#3ddc97;--c:#ff5e7e;--d:#4cc9f0;--e:#b583ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 20% 0,#2a2f8f 0,var(--bg) 55%);color:var(--ink);font-family:Fredoka,"Trebuchet MS",sans-serif;min-height:100vh}
+header{display:flex;align-items:center;gap:12px;padding:10px 18px;flex-wrap:wrap}
+.logo{font-size:1.5rem;font-weight:700;color:var(--a)}
+nav{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+nav button{font:inherit;font-weight:600;border:0;border-radius:14px;padding:9px 14px;background:var(--card);color:var(--mut);cursor:pointer;transition:.2s}
+nav button:hover{transform:translateY(-2px);color:var(--ink)}
+nav button.on{background:var(--a);color:#1b1b3a;box-shadow:0 4px 0 #b88f00}
+.hud{display:flex;gap:10px;font-weight:700}
+.hud span{background:var(--card);padding:7px 14px;border-radius:20px}
+main{padding:6px 18px 24px;max-width:1200px;margin:auto}
+.tab{display:none;animation:in .4s}.tab.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border-radius:22px;padding:20px 24px;box-shadow:0 8px 0 rgba(0,0,0,.25)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+h1{margin:0;font-size:clamp(1.8rem,4vw,3rem)} h2{margin:0 0 8px;color:var(--a)} p,li{line-height:1.5}
+.hero{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:linear-gradient(120deg,#5a2fd6,#1f77e6);border-radius:24px;padding:22px 28px;margin-bottom:16px}
+.pill{display:inline-block;background:rgba(255,255,255,.18);border-radius:20px;padding:5px 14px;margin:3px;font-weight:600}
+ul.sc{list-style:none;padding:0;margin:0}ul.sc li{padding:4px 0 4px 30px;position:relative}ul.sc li:before{content:"⭐";position:absolute;left:0}
+.quote{background:linear-gradient(120deg,#ff5e7e,#ff9a3d);text-align:center;font-size:1.25rem;border-radius:22px;padding:18px;animation:glow 2.5s infinite alternate}
+@keyframes glow{to{box-shadow:0 0 28px #ff9a3d}}
+.timer{text-align:center}
+.tdisp{font-size:3.2rem;font-weight:700;color:var(--b);letter-spacing:2px}
+.big .tdisp{font-size:5.5rem;position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.btn{font:inherit;font-weight:700;border:0;border-radius:14px;padding:10px 20px;margin:4px;cursor:pointer;background:var(--b);color:#102;box-shadow:0 4px 0 #1b9060}
+.btn:active{transform:translateY(3px);box-shadow:none}.btn.r{background:var(--c);box-shadow:0 4px 0 #a02a45;color:#fff}.btn.y{background:var(--a);box-shadow:0 4px 0 #b88f00}
+.prog{display:flex;gap:6px;margin-bottom:12px}.prog i{flex:1;height:10px;border-radius:6px;background:var(--card2)}.prog i.ok{background:var(--b)}.prog i.no{background:var(--c)}.prog i.cur{background:var(--a);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.4}}
+.qtext{font-size:clamp(1.3rem,2.6vw,2rem);font-weight:600;margin:8px 0 16px}
+.tag{display:inline-block;background:var(--e);color:#1b1b3a;border-radius:10px;padding:3px 12px;font-weight:700;font-size:.9rem}
+.opts{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.opt{font:inherit;font-size:1.2rem;font-weight:600;text-align:left;border:3px solid transparent;border-radius:16px;padding:16px;background:var(--card2);color:var(--ink);cursor:pointer;transition:.15s}
+.opt:hover{transform:scale(1.02)}.opt.sel{border-color:var(--d);background:#2f3a8a}
+.opt.good{background:#157a55;border-color:var(--b)}.opt.bad{background:#8a2142;border-color:var(--c);animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.tfrow .opt{text-align:center;font-size:1.6rem}
+.slot{min-height:54px;border:3px dashed var(--mut);border-radius:16px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.fb{margin-top:14px;padding:12px 16px;border-radius:14px;font-size:1.1rem;display:none}.fb.g{display:block;background:#0f5b40}.fb.b{display:block;background:#6b1a35}
+input.fill{font:inherit;font-size:1.4rem;padding:12px 16px;border-radius:14px;border:3px solid var(--d);background:var(--card2);color:var(--ink);width:min(420px,100%)}
+.stars{font-size:3rem;letter-spacing:6px}
+.rev{border-left:6px solid var(--c);background:var(--card2);padding:10px 14px;border-radius:12px;margin:10px 0}
+.steps{display:grid;gap:16px;grid-template-columns:minmax(280px,1fr) minmax(300px,1.3fr)}
+@media(max-width:800px){.steps{grid-template-columns:1fr}}
+.step{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:14px;background:var(--card2);margin-bottom:8px;cursor:pointer;opacity:.55;transition:.3s}
+.step.on{opacity:1;background:#2f3a8a;transform:translateX(8px);box-shadow:0 0 0 3px var(--a)}.step b{background:var(--a);color:#1b1b3a;border-radius:50%;min-width:30px;height:30px;display:grid;place-items:center}
+.stage{background:linear-gradient(#7ad7ff,#d6f3ff 70%,#9be28f 70%);border-radius:18px;height:230px;position:relative;overflow:hidden;color:#123}
+.sprite{position:absolute;bottom:34px;left:12%;font-size:5rem;animation:bob 1.2s infinite alternate}
+@keyframes bob{to{transform:translateY(-18px) rotate(6deg)}}
+.bubble{position:absolute;left:30%;top:16px;background:#fff;border:3px solid #123;border-radius:18px;padding:8px 14px;font-weight:700;max-width:62%;animation:pop .4s}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.score{position:absolute;right:10px;bottom:8px;background:#ff8c1a;color:#fff;border-radius:10px;padding:4px 12px;font-weight:700}
+.stage.bg2{background:linear-gradient(#ffb3d1,#ffe3ef 70%,#c9a0ff 70%)}
+.blocks{margin-top:12px;min-height:150px}
+.blk{border-radius:10px;padding:7px 14px;margin:3px 0;font-weight:700;color:#fff;width:fit-content;animation:drop .35s backwards}
+@keyframes drop{from{transform:translateY(-16px);opacity:0}}
+.ev{background:#ffab19}.dt{background:#ff8c1a}.lk{background:#9966ff}.sn{background:#5cb1d6}.cl{background:#ffbf00;color:#222}.ct{background:#ffab19}.in{margin-left:26px}
+.chk label{display:flex;gap:10px;align-items:center;padding:7px 0;font-size:1.1rem;cursor:pointer}.chk input{width:22px;height:22px;accent-color:var(--b)}
+.ring{position:relative;width:260px;height:260px;margin:auto}.ring svg{transform:rotate(-90deg)}
+.bar{height:14px;border-radius:8px;background:var(--card2);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--b);transition:.4s}
+.flash{animation:fl .5s 6}@keyframes fl{50%{background:#a02a45}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+body{background:linear-gradient(-45deg,#1a1050,#0b3a8f,#6a1fb0,#0b6e8f);background-size:400% 400%;animation:gx 18s ease infinite}
+@keyframes gx{50%{background-position:100% 50%}}
+.card{background:rgba(255,255,255,.09);backdrop-filter:blur(8px);border:2px solid rgba(255,255,255,.2);border-radius:26px}
+main,header{position:relative;z-index:1}
+.fl{position:fixed;left:0;font-size:2rem;opacity:.22;animation:fy linear infinite;pointer-events:none;z-index:0}
+@keyframes fy{from{transform:translateY(110vh) rotate(0)}to{transform:translateY(-20vh) rotate(360deg)}}
+pre.code{background:#080b26;border:2px solid var(--d);border-radius:14px;padding:12px 16px;font:600 1.15rem "Courier New",monospace;color:#9dffd0;white-space:pre-wrap;margin:0 0 14px}
+.boom{position:fixed;font-size:2rem;pointer-events:none;z-index:9;left:50%;top:45%;animation:bm 1.2s forwards}
+@keyframes bm{to{transform:translate(var(--x),var(--y)) rotate(360deg);opacity:0}}
+.exam{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));background:linear-gradient(120deg,#00c2a8,#3d8bff);border-radius:22px;padding:16px 22px;margin-bottom:16px;font-size:1.15rem;box-shadow:0 0 24px rgba(61,139,255,.6)}
+.heart{display:inline-block;animation:hb 1.2s infinite}@keyframes hb{50%{transform:scale(1.35)}}
+.chk2 label{display:flex;gap:10px;align-items:center;padding:6px 0;font-size:1.08rem;cursor:pointer}.chk2 input{width:22px;height:22px;accent-color:var(--b);flex:none}.chk2 label:has(input:checked){color:var(--b);text-decoration:line-through}
+nav button.on{background:linear-gradient(120deg,#ffd23f,#ff8c42);box-shadow:0 4px 0 #b86a00,0 0 16px #ffd23f}
+.hero{box-shadow:0 0 30px rgba(90,47,214,.7)}
+
+.nm{display:inline-block;margin-top:6px;font-weight:700}.nm input{font:inherit;font-weight:600;padding:5px 12px;border-radius:12px;border:3px solid var(--a);background:rgba(0,0,0,.3);color:#fff;width:220px;max-width:100%}
+.fbk{background:linear-gradient(120deg,rgba(0,194,168,.35),rgba(61,139,255,.35));border:2px solid var(--b);border-radius:20px;padding:6px 20px;margin:14px 0;text-align:left}
+#t0.on{display:flex;flex-direction:column;gap:10px;height:calc(100vh - 84px);overflow:hidden;font-size:clamp(.78rem,1.75vh,1.05rem)}
+#t0 .hero{margin:0;padding:1.2vh 20px;flex:none}#t0 h1{font-size:clamp(1.2rem,4vh,2rem)}
+#t0 .pill{padding:2px 12px;font-size:inherit}#t0 .tdisp{font-size:clamp(1.8rem,6vh,3rem)}#t0 .btn{padding:5px 12px;margin:2px}
+#t0 .cols{flex:1;min-height:0;display:grid;gap:10px;grid-template-columns:1.1fr 1.2fr .9fr}
+#t0 .card{padding:1.2vh 16px;overflow:hidden;min-height:0}#t0 h2{font-size:clamp(1rem,2.4vh,1.4rem);margin:0 0 4px}
+#t0 .sc li{padding:.5vh 0 .5vh 26px;line-height:1.3}#t0 .chk2 label{padding:.35vh 0;font-size:inherit;line-height:1.25}
+#t0 .side{display:flex;flex-direction:column;gap:10px;min-height:0}
+#t0 .exam{grid-template-columns:1fr;margin:0;flex:1;padding:1.2vh 16px;font-size:inherit}#t0 .quote{padding:1.2vh;font-size:inherit}
+#t0 #date{font-size:clamp(1.2rem,3.6vh,2rem);font-weight:700;padding:.4vh 18px;background:rgba(255,210,63,.28)}
+#t0 #clock{font-size:clamp(1.6rem,5.2vh,3rem);font-weight:700;padding:.2vh 20px;letter-spacing:2px;color:var(--a);background:rgba(0,0,0,.35);font-variant-numeric:tabular-nums;text-shadow:0 0 12px rgba(255,210,63,.7)}
+#t0 .cols{grid-template-columns:1.05fr 1.2fr .85fr}
+#t0.on{font-size:clamp(.95rem,2.35vh,1.45rem)}
+#t0 h2{font-size:clamp(1.2rem,3.2vh,1.9rem)}
+#t0 .chk2 input{width:1.2em;height:1.2em}
+#t0 .sc li{padding:.45vh 0 .45vh 1.8em}
+#t0 .quote b{font-size:1.5em}
+@media(max-width:900px){#t0.on{height:auto;overflow:visible}#t0 .cols{grid-template-columns:1fr}}
+
+:root{--a:#00e5ff;--b:#39ff88;--c:#ff3d71;--d:#7c4dff;--e:#ffb300;--bg:#070b1e}
+body{font-family:Rajdhani,"Trebuchet MS",sans-serif;font-size:1.1rem;background-color:#070b1e;background-image:linear-gradient(rgba(0,229,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.07) 1px,transparent 1px),radial-gradient(circle at 85% 0,#2b1a7a,transparent 55%),radial-gradient(circle at 0 100%,#07506a,transparent 50%);background-size:40px 40px,40px 40px,100% 100%,100% 100%;animation:none}
+h1,h2,.logo{font-family:Orbitron,Rajdhani,sans-serif}.logo{font-size:1.25rem;color:var(--a);text-shadow:0 0 14px var(--a)}
+.card{border:2px solid rgba(0,229,255,.35);box-shadow:0 0 18px rgba(0,229,255,.12)}
+nav button.on{background:linear-gradient(120deg,#00e5ff,#7c4dff);color:#06102a;box-shadow:0 4px 0 #3b2a9a,0 0 16px #00e5ff}
+.btn.y{box-shadow:0 4px 0 #007c91;color:#06102a}
+.hero{background:linear-gradient(120deg,#2b1a7a,#0a5c8a);border:2px solid var(--a);box-shadow:0 0 28px rgba(0,229,255,.4)}
+.quote{background:linear-gradient(120deg,#7c4dff,#00b8d4);animation:none}
+.fl{font-family:"Courier New",monospace;font-weight:700;color:var(--a);opacity:.18}
+.opt{font-size:1.4rem}.qtext{font-size:clamp(1.5rem,2.8vw,2.3rem)}
+.my{background:#d6336c}
+.stage.bg2{background:linear-gradient(#0b1030,#1a2a6c 70%,#2a2f3a 70%);color:#fff}
+#t0 #date{background:rgba(0,229,255,.22)}#t0 #clock{text-shadow:0 0 14px rgba(0,229,255,.8)}
+.nm input{border-color:var(--a)}
+</style></head><body>
+<header>
+<div class="logo">⚡ ICT Revision Lab</div>
+<nav id="nav">
+<button data-t="t0" class="on">🏠 Start</button><button data-t="s1">⚡ Warm-Up Scan</button><button data-t="s2">🧪 Code Lab</button><button data-t="pr">🖥️ Live PictoBlox</button><button data-t="tm">⏱️ Practical Task</button><button data-t="s3">🎫 Exit Ticket</button><button data-t="rs">🏆 Results</button>
+</nav>
+<div class="hud"><span id="hn" style="display:none"></span><span>⭐ <b id="sc">0</b></span><span>🔥 <b id="st">0</b></span></div>
+</header>
+<main>
+
+<section class="tab on" id="t0">
+<div class="hero"><div><h1>🚀 Code Mission: Smart Light &amp; Timer</h1>
+<span class="pill">📘 ICT</span><span class="pill">🎓 Year 6</span><span class="pill">👩‍🏫 Ms Nihal Badawy</span><span class="pill">📅 Week 13</span><span class="pill">⏳ 50 min</span><span class="pill">Term 1 Practical Revision</span><br>
+<span class="pill" id="date"></span><span class="pill" id="clock"></span>
+<label class="nm">✏️ My name: <input id="nm" placeholder="Type your name…" maxlength="24" autocomplete="off"></label></div>
+<div class="timer"><div style="font-weight:700">⏱️ Practical Task Timer</div><div class="tdisp">30:00</div>
+<button class="btn" onclick="tStart()">▶ Start</button><button class="btn y" onclick="tPause()">⏸</button><button class="btn r" onclick="tReset()">↺</button><button class="btn y" onclick="tSet(1200)">20</button><button class="btn y" onclick="tSet(1800)">30</button></div></div>
+<div class="cols">
+<div class="card"><h2>🎯 Today I can…</h2><ul class="sc">
+<li>🧱 Create and use custom functions (My Blocks) to make code shorter and neater.</li>
+<li>🔁 Use forever and repeat loops to keep a program running.</li>
+<li>🔀 Use if / else with a sensor to make decisions.</li>
+<li>💡 Control a smart light and a countdown timer with code.</li>
+<li>🐞 Test, debug and improve my program.</li>
+<li>🛡️ Stay safe, kind and responsible online.</li></ul></div>
+<div class="card chk2"><h2>✅ My Success Checklist</h2>
+<label><input type="checkbox">I made a My Block and can explain why functions help</label>
+<label><input type="checkbox">My block is defined once and used more than once</label>
+<label><input type="checkbox">I used forever (or repeat) to keep checking</label>
+<label><input type="checkbox">I used a sensor value in an if / else condition</label>
+<label><input type="checkbox">My smart light or timer works</label>
+<label><input type="checkbox">I used a variable (time or brightness)</label>
+<label><input type="checkbox">I tested my code and fixed 1 bug 🐞</label>
+<label><input type="checkbox">I can explain 1 online safety or respect rule</label>
+<div class="bar" style="margin-top:6px"><i id="cb2"></i></div><div id="cm2" style="font-weight:600"></div></div>
+<div class="side"><div class="exam"><div>📣 <b>Exam countdown!</b> Your Term 1 exam is coming. Coding today is the best revision: read carefully, test your code, check your answers.</div><div><span class="heart">💛</span> <b>I believe in you!</b> A bug is just a puzzle waiting to be solved. You’ve got this!</div></div>
+<div class="quote">🌟 Value of the month 🌟<br><b style="font-size:1.4em">Respecting Others</b><br><small>We listen, share and speak kindly – in class and online.</small></div></div>
+</div>
+</section>
+
+<section class="tab" id="s1"><div class="card" id="s1b"></div></section>
+<section class="tab" id="s2"><div class="card" id="s2b"></div></section>
+<section class="tab" id="s3"><div class="card" id="s3b"></div></section>
+
+<section class="tab" id="pr"><div class="card"><h2>🖥️ Live Walk-through: My Blocks + Smart Light &amp; Timer</h2>
+<div class="steps"><div id="stl"></div>
+<div><div class="stage" id="stage"><div class="sprite">🤖</div><div class="bubble" id="bub"></div><div class="score" id="scv" style="display:none">score: 0</div></div>
+<div class="blocks" id="blk"></div>
+<div style="text-align:center"><button class="btn y" onclick="prev()">◀ Back</button><button class="btn" id="play" onclick="togglePlay()">⏸ Pause</button><button class="btn y" onclick="nextStep()">Next ▶</button></div></div></div>
+<p style="color:var(--mut)">🚀 Extension: model it in <b>Tinkercad Circuits</b> (light sensor + LED) or run it with <b>mBlock</b> / PictoBlox on a board. Block names can look slightly different on your device or simulation.</p></div></section>
+
+<section class="tab" id="tm"><div class="grid">
+<div class="card big timer"><h2>⏱️ Practical Task: Smart Light &amp; Timer with My Blocks</h2>
+<div class="ring"><svg width="260" height="260"><circle cx="130" cy="130" r="115" fill="none" stroke="#242a66" stroke-width="16"/><circle id="rg" cx="130" cy="130" r="115" fill="none" stroke="#3ddc97" stroke-width="16" stroke-linecap="round" stroke-dasharray="722.6" stroke-dashoffset="0"/></svg><div class="tdisp" style="font-size:3.4rem">30:00</div></div>
+<button class="btn" onclick="tStart()">▶ Start</button><button class="btn y" onclick="tPause()">⏸ Pause</button><button class="btn r" onclick="tReset()">↺ Reset</button><br>
+<button class="btn y" onclick="tSet(1200)">20 min</button><button class="btn y" onclick="tSet(1800)">30 min</button>
+<p id="tmsg" style="font-size:1.2rem;font-weight:600"></p></div>
+<div class="card chk"><h2>📋 My Mission Checklist</h2>
+<label><input type="checkbox">Plan: what must the light and timer do?</label>
+<label><input type="checkbox">Make a My Block: light on</label>
+<label><input type="checkbox">Make a My Block: light off (or countdown)</label>
+<label><input type="checkbox">Fill each define with instructions (not empty!)</label>
+<label><input type="checkbox">Use forever to keep checking the sensor</label>
+<label><input type="checkbox">Use if / else with a sensor or timer value</label>
+<label><input type="checkbox">Add a variable (time or brightness)</label>
+<label><input type="checkbox">Test and fix one bug 🐞</label>
+<div class="bar" style="margin-top:12px"><i id="cb"></i></div><p id="cm" style="margin:6px 0 0"></p>
+<hr style="border-color:#3a418a"><p>🆘 <b>Need support?</b> Use the starter project with the blocks already defined.<br>🚀 <b>Challenge:</b> add a block with an input (blink n times), two brightness levels or a second sensor.</p></div>
+<div class="card"><h2>🧰 Block Cheat Sheet</h2>
+<div class="blk ev">when program starts</div><div class="blk my">define [name] – build it once</div><div class="blk my">[name] – use it many times</div><div class="blk ct">forever – keep checking</div><div class="blk ct">if &lt;sensor&gt; then … else …</div><div class="blk dt">set / change [time]</div><div class="blk sn">wait 1 seconds</div>
+<p>🆘 <b>Stuck?</b> 1) Is define empty? 2) Is the block used? 3) Is forever missing? Then ask Miss. Test again!</p></div></div></section>
+
+<section class="tab" id="rs"><div class="card" id="rsb"></div></section>
+</main>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const Q={
+s1:[
+{t:"mcq",tag:"Custom functions",q:"What is a custom function (My Block)?",o:["A named, reusable block of code","A broken block","A type of sensor","A backdrop"],a:"A named, reusable block of code",e:"Build it once, then use it as many times as you like."},
+{t:"tf",tag:"Custom functions",q:"You must rebuild the same blocks every time you need them.",a:"False",e:"A My Block is defined once and reused – shorter and neater!"},
+{t:"mcq",tag:"Read the code",q:"What does this program draw?",code:"define [draw square]\n   repeat 4\n      move 100 steps\n      turn 90 degrees\n\nwhen green flag clicked\npen down\ndraw square\nturn 45 degrees\ndraw square",o:["A triangle","Two squares sharing one corner","One huge square","Two squares far apart"],a:"Two squares sharing one corner",e:"The block is used twice, with a 45° turn between the squares."},
+{t:"mcq",tag:"Loops",q:"Which block keeps checking a sensor again and again?",o:["say","forever","go to x y","stop all"],a:"forever",e:"forever repeats its blocks until the program stops."},
+{t:"tf",tag:"Common mistake",q:"If the define block is left empty, the My Block does nothing when you use it.",a:"True",e:"define holds the instructions – an empty define means no action."}],
+s2:[
+{t:"order",tag:"Build a My Block",q:"Put the steps for making a My Block in order.",a:["Click “Make a Block” and name it","Add the instructions under define","Use the new block in your main script","Test the script and fix any bug"],e:"Make it, define it, use it, then test it."},
+{t:"mcq",tag:"Sensors & if / else",q:"The distance is 8 cm. What does the device do?",code:"when program starts\nforever\n   if <distance < 10 cm> then\n      stop moving\n   else\n      move forward",o:["Move forward","Stop moving","Turn around","Nothing"],a:"Stop moving",e:"8 is less than 10, so the if path runs."},
+{t:"mcq",tag:"Forever loop",q:"What happens if the forever loop is removed from the obstacle program?",o:["The sensor is checked only once","The device runs faster","The sensor gets stronger","The code fixes itself"],a:"The sensor is checked only once",e:"Without forever, the device can’t react later."},
+{t:"mcq",tag:"Smart light",q:"The light level is 15. What does the smart light do?",code:"forever\n   if <light level < 30> then\n      light on\n   else\n      light off",o:["Light off","Light on","Flashes","Nothing"],a:"Light on",e:"15 is less than 30 – it is dark, so the light turns on."},
+{t:"multi",tag:"Why functions?",q:"Select ALL good reasons to use a custom function.",o:["Code is shorter and neater","The computer becomes faster","Reuse it many times","Fix a bug in one place"],a:["Code is shorter and neater","Reuse it many times","Fix a bug in one place"],e:"Functions don’t make the computer faster, but they make code easier to manage."},
+{t:"mcq",tag:"Variables & timer",q:"What is time at the end?",code:"set [time] to 10\nrepeat 3\n   change [time] by -1",o:["13","3","7","10"],a:"7",e:"10 − 1 − 1 − 1 = 7."},
+{t:"fill",tag:"Vocabulary",q:"A custom ______ is a named, reusable block of code.",a:["function"],e:"A custom function is also called a My Block."},
+{t:"mcq",tag:"Respect online",q:"A friend asks you to forward an embarrassing photo of a classmate. What is the best choice?",o:["Forward it – it’s a joke","Post it with a funny caption","Don’t forward it and tell a trusted adult","Save it for later"],a:"Don’t forward it and tell a trusted adult",e:"Respecting others means protecting their privacy and feelings."}],
+s3:[
+{t:"order",tag:"Smart light algorithm",q:"Put the smart light algorithm in order.",a:["Start the program","Forever: read the light sensor","If it is dark, turn the light on","Else turn the light off"],e:"The sensor check sits inside forever, with if / else deciding."},
+{t:"mcq",tag:"Debug it",q:"The light turns on but never turns off. What is missing?",code:"forever\n   if <light level < 30> then\n      light on",o:["A second sprite","An else branch that turns the light off","More sound","A bigger number"],a:"An else branch that turns the light off",e:"Without else, nothing turns the light off."},
+{t:"mcq",tag:"Timer function",q:"How long does the program run?",code:"define [countdown] (n)\n   repeat (n)\n      wait 1 seconds\n\ncountdown 5",o:["1 second","10 seconds","5 seconds","50 seconds"],a:"5 seconds",e:"repeat 5 × wait 1 second = 5 seconds."},
+{t:"multi",tag:"Debugging habits",q:"Select ALL good debugging habits.",o:["Test after every small change","Change lots of blocks without testing","Read the code step by step","Check your block is defined AND used"],a:["Test after every small change","Read the code step by step","Check your block is defined AND used"],e:"Small steps and careful reading find bugs fast."},
+{t:"mcq",tag:"Sensors",q:"Which input helps a smart light react to a dark room?",o:["Speaker","Printer","Light sensor","Screen"],a:"Light sensor",e:"A light sensor measures brightness."},
+{t:"mcq",tag:"Respecting others",q:"Which shows respect online?",o:["Sharing a classmate’s password","Leaving a kind, helpful comment","Writing in capitals to shout","Copying someone’s project"],a:"Leaving a kind, helpful comment",e:"Respecting others means kind words and fair play online."}]
+};
+const names={s1:"⚡ Warm-Up Scan",s2:"🧪 Code Lab",s3:"🎫 Exit Ticket"};
+const S={s1:{i:0},s2:{i:0},s3:{i:0}},R={};let streak=0;
+Object.entries(Q).forEach(([k,l])=>l.forEach((q,n)=>{q.id=k+n;if(q.o)q.o=shuf(q.o);if(q.t=="order"){do q.p=shuf(q.a);while(q.p.join()==q.a.join())}}));
+function hud(){$("#sc").textContent=Object.values(R).filter(r=>r.ok).length;$("#st").textContent=streak}
+function render(k){
+ const el=$("#"+k+"b"),L=Q[k],i=S[k].i;
+ if(i>=L.length){const n=L.filter(q=>R[q.id]&&R[q.id].ok).length;
+  el.innerHTML=`<div style="text-align:center"><h2>${names[k]} complete!</h2><div class="stars">${"⭐".repeat(n)}${"☆".repeat(L.length-n)}</div><p style="font-size:1.6rem">${n} / ${L.length} correct</p><p>Check <b>🏆 Results</b> to review your mistakes.</p>${k=="s3"?feedback():""}<button class="btn y" onclick="S.${k}.i=0;render('${k}')">↺ Replay</button></div>`;return}
+ const q=L[i];let body="";
+ if(q.t=="tf")body=`<div class="opts tfrow"><button class="opt" data-v="True">👍 True</button><button class="opt" data-v="False">👎 False</button></div>`;
+ else if(q.t=="mcq"||q.t=="multi")body=`<div class="opts">${q.o.map((o,j)=>`<button class="opt" data-v="${o}">${"ABCD"[j]}. ${o}</button>`).join("")}</div>${q.t=="multi"?"<p style='color:var(--mut)'>Pick more than one.</p>":""}`;
+ else if(q.t=="order")body=`<div class="slot" id="sl"></div><div class="opts" id="pl"></div>`;
+ else body=`<input class="fill" id="fi" placeholder="Type your answer…" autocomplete="off">`;
+ el.innerHTML=`<div class="prog">${L.map((x,j)=>`<i class="${j<i?(R[x.id]&&R[x.id].ok?"ok":"no"):j==i?"cur":""}"></i>`).join("")}</div><span class="tag">${q.tag}</span> <span style="color:var(--mut)">Question ${i+1}/${L.length}</span><div class="qtext">${q.q}</div>${q.code?`<pre class="code">${esc(q.code)}</pre>`:""}${body}<div style="margin-top:16px"><button class="btn" id="ck">Check ✔</button></div><div class="fb" id="fb"></div>`;
+ let sel=[],seq=[];
+ const drawO=()=>{$("#sl").innerHTML=seq.map((x,j)=>`<button class="opt sel" data-r="${j}">${j+1}. ${x}</button>`).join("")||"<span style='color:var(--mut)'>Tap the steps in order…</span>";
+  $("#pl").innerHTML=q.p.filter(x=>!seq.includes(x)).map(x=>`<button class="opt" data-p="${x}">${x}</button>`).join("")};
+ if(q.t=="order"){drawO();el.onclick=e=>{const b=e.target.closest("button");if(!b||el.dataset.l)return;if(b.dataset.p){seq.push(b.dataset.p);drawO()}if(b.dataset.r){seq.splice(+b.dataset.r,1);drawO()}}}
+ el.dataset.l="";
+ el.querySelectorAll(".opts .opt[data-v]").forEach(b=>b.onclick=()=>{if(el.dataset.l)return;
+  if(q.t=="multi")b.classList.toggle("sel");else{el.querySelectorAll(".opt").forEach(x=>x.classList.remove("sel"));b.classList.add("sel")}});
+ $("#ck").onclick=()=>{
+  if(el.dataset.l){S[k].i++;render(k);return}
+  let given,ok;const picks=[...el.querySelectorAll(".opt.sel[data-v]")].map(b=>b.dataset.v);
+  if(q.t=="order"){if(seq.length<q.a.length){return fb("Put all the steps in order first!","b",el)}given=seq;ok=seq.join()==q.a.join()}
+  else if(q.t=="fill"){given=[$("#fi").value.trim()];if(!given[0])return;ok=q.a.includes(given[0].toLowerCase())}
+  else if(q.t=="multi"){if(!picks.length)return;given=picks;ok=picks.length==q.a.length&&q.a.every(x=>picks.includes(x))}
+  else{if(!picks.length)return;given=picks;ok=picks[0]==q.a}
+  R[q.id]={ok,given,q,k};streak=ok?streak+1:0;hud();if(ok)boom();el.dataset.l=1;
+  el.querySelectorAll(".opt[data-v]").forEach(b=>{const c=[].concat(q.a).includes(b.dataset.v);if(c)b.classList.add("good");else if(b.classList.contains("sel"))b.classList.add("bad")});
+  fb((ok?"🎉 Correct! ":"❌ Not quite. ")+q.e+(ok?"":" Answer: "+[].concat(q.a).join(" → ")),ok?"g":"b",el);
+  $("#ck").textContent=i+1<L.length?"Next ➜":"Finish 🏁";$("#ck").classList.add("y")};
+}
+function fb(t,c,el){const f=el.querySelector("#fb");f.className="fb "+c;f.textContent=t}
+function results(){
+ const all=Object.values(R),n=all.filter(r=>r.ok).length,tot=Object.values(Q).flat().length,wrong=all.filter(r=>!r.ok);
+ $("#rsb").innerHTML=`<div style="text-align:center"><h2>🏆 Results for ${esc(NAME||"Coder")}</h2><div class="stars">${n>=tot*.8?"🥇":n>=tot*.5?"🥈":"🥉"}</div><p style="font-size:1.8rem;margin:0">${n} / ${tot} auto-marked correct</p><p>Answered: ${all.length} / ${tot}</p></div>`+
+ Object.keys(Q).map(k=>{const L=Q[k],c=L.filter(q=>R[q.id]&&R[q.id].ok).length;return `<p><b>${names[k]}</b> <span class="bar" style="display:inline-block;width:160px;vertical-align:middle"><i style="width:${c/L.length*100}%"></i></span> ${c}/${L.length}</p>`}).join("")+
+ feedback()+`<h2>🔍 Check your mistakes</h2>`+(wrong.length?wrong.map(r=>`<div class="rev"><b>${r.q.q}</b><br>Your answer: <span style="color:var(--c)">${r.given.join(" → ")}</span><br>Correct: <span style="color:var(--b)">${[].concat(r.q.a).join(" → ")}</span><br><small>💡 ${r.q.e}</small></div>`).join(""):"<p>No mistakes yet – amazing! 🌟</p>")}
+/* nav */
+$$("#nav button").forEach(b=>b.onclick=()=>{$$("#nav button,.tab").forEach(x=>x.classList.remove("on"));b.classList.add("on");$("#"+b.dataset.t).classList.add("on");
+ if(b.dataset.t=="rs")results();if(S[b.dataset.t])render(b.dataset.t)});
+function tick(){const n=new Date();$("#date").textContent="📅 "+n.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});$("#clock").textContent="🕒 "+n.toLocaleTimeString("en-GB")}
+tick();setInterval(tick,1000);
+/* timer */
+let T=1800,TT=1800,iv=null;
+function tDraw(){const m=String(Math.floor(T/60)).padStart(2,"0")+":"+String(T%60).padStart(2,"0");$$(".tdisp").forEach(x=>x.textContent=m);$("#rg").style.strokeDashoffset=722.6*(1-T/TT);
+ $("#tmsg").textContent=T==0?"⏰ Time’s up! Save your project and show your game.":T<300?"🔥 Final 5 minutes – test and fix your bug!":""}
+function tStart(){if(iv||T==0)return;iv=setInterval(()=>{T--;tDraw();if(T<=0){tPause();beep();document.body.classList.add("flash");setTimeout(()=>document.body.classList.remove("flash"),3200)}},1000)}
+function tPause(){clearInterval(iv);iv=null}
+function tSet(s){tPause();T=TT=s;tDraw()}function tReset(){tSet(TT)}
+function beep(){try{const a=new AudioContext(),o=a.createOscillator();o.connect(a.destination);o.frequency.value=660;o.start();o.stop(a.currentTime+.6)}catch(e){}}
+$$(".chk input").forEach(c=>c.onchange=()=>{const d=$$(".chk input:checked").length,t=$$(".chk input").length;$("#cb").style.width=d/t*100+"%";$("#cm").textContent=d==t?"🎉 Mission complete – ready to show your game!":d+" / "+t+" steps done"});
+/* live pictoblox */
+const P=[
+{t:"Plan: decompose",s:"Plan first: what must the light and timer do? 📝",l:"📝",k:[["cl","1. Light turns ON when it is dark"],["cl","2. Timer counts down 10 → 0"],["cl","3. Light turns OFF at 0"]]},
+{t:"Make a My Block",s:"My Blocks → Make a Block → “light on”",l:"🧱",k:[["cl","click “Make a Block”, name it"],["my","define [light on]"]]},
+{t:"Define the instructions",s:"Never leave define empty! 😉",l:"🧱",k:[["my","define [light on]"],["dt in","set [light] to 100"],["my","define [light off]"],["dt in","set [light] to 0"]]},
+{t:"Forever + sensor + if / else",s:"Light level is 15… too dark – light ON!",l:"💡",bg:1,k:[["ev","when program starts"],["ct","forever"],["ct in","if &lt;light level &lt; 30&gt; then"],["my in","light on"],["ct in","else"],["my in","light off"]]},
+{t:"Add a countdown timer",s:"Timer: 10… 9… 8… ⏱️",l:"⏱️",bg:1,k:[["dt","set [time] to 10"],["ct","repeat 10"],["sn in","wait 1 seconds"],["dt in","change [time] by -1"],["my","light off"]]},
+{t:"Reuse your block",s:"One block, used many times – neat! ✨",l:"✨",k:[["ev","when program starts"],["ct","repeat 3"],["my in","light on"],["sn in","wait 1 seconds"],["my in","light off"]]},
+{t:"Test & debug 🐞",s:"Bug: the light never turns on. define was empty – fixed ✅",l:"🐞",k:[["cl","🐞 define [light on] was empty"],["cl","🔎 Test → find → fix → test again"],["dt","✅ add: set [light] to 100"]]}];
+let ps=0,pl=true,pt=null;
+$("#stl").innerHTML=P.map((p,i)=>`<div class="step" data-i="${i}"><b>${i+1}</b>${p.t}</div>`).join("");
+$$(".step").forEach(s=>s.onclick=()=>{ps=+s.dataset.i;pshow()});
+function pshow(){const p=P[ps];$$(".step").forEach((s,i)=>s.classList.toggle("on",i==ps));
+ const b=$("#bub");b.style.animation="none";b.offsetWidth;b.style.animation="";b.textContent=p.s;$("#stage").classList.toggle("bg2",!!p.bg);$(".sprite").textContent=p.l||"💡";
+ const sv=$("#scv");sv.style.display=ps>=3?"block":"none";sv.textContent=["💡 light level: 15","⏱️ time: 10 → 0","♻️ block used 3×","✅ bug fixed"][Math.max(0,ps-3)];
+ $("#blk").innerHTML=p.k.map((k,i)=>`<div class="blk ${k[0]}" style="animation-delay:${i*.2}s">${k[1]}</div>`).join("")}
+function nextStep(){ps=(ps+1)%P.length;pshow()}function prev(){ps=(ps+P.length-1)%P.length;pshow()}
+function togglePlay(){pl=!pl;$("#play").textContent=pl?"⏸ Pause":"▶ Auto-play";if(pl)pt=setInterval(nextStep,5000);else clearInterval(pt)}
+pt=setInterval(nextStep,5000);pshow();tDraw();hud();
+let NAME="";
+function esc(x){return String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+$("#nm").oninput=e=>{NAME=e.target.value.trim();const h=$("#hn");h.style.display=NAME?"":"none";h.innerHTML="👤 <b>"+esc(NAME)+"</b>"};
+function feedback(){
+ const all=Object.values(R),tot=Object.values(Q).flat().length,n=all.filter(r=>r.ok).length,who=esc(NAME||"Coder");
+ if(!all.length)return "<p>Answer some questions to get your feedback, "+who+"!</p>";
+ const good=new Set(),bad=new Set();all.forEach(r=>(r.ok?good:bad).add(r.q.tag));bad.forEach(t=>good.delete(t));
+ const pct=n/all.length,m=pct>=.85?"🌟 Outstanding":pct>=.6?"👏 Great work":"💪 Good effort";
+ const tk=$$(".chk2 input:checked").length,tt=$$(".chk2 input").length;
+ return `<div class="fbk"><h2>💌 Feedback for ${who}</h2><p style="font-size:1.25rem"><b>${m}, ${who}!</b> You scored ${n} out of ${tot}${all.length<tot?` (${all.length} answered so far)`:""}.</p><p>✅ <b>Strong at:</b> ${[...good].join(", ")||"you are getting there – keep going!"}</p><p>🎯 <b>Practise next:</b> ${[...bad].join(", ")||"nothing – amazing!"}</p><p>📋 Success checklist: ${tk} / ${tt} ticked.</p><p>💛 <b>I believe in you, ${who}!</b> Before your exam: read each question twice, test your code, and check your answers. Mistakes are just bugs – and you know how to fix them!</p></div>`}
+$$(".chk2 input").forEach(c=>c.onchange=()=>{const d=$$(".chk2 input:checked").length,t=$$(".chk2 input").length;$("#cb2").style.width=d/t*100+"%";$("#cm2").textContent=d==t?"🏆 All done – you’re a coding star!":d+" / "+t+" done"});
+["{ }","</>","01","if","()","⏱️","💡","=>","10","🧩"].forEach((e,n)=>{const f=document.createElement("div");f.className="fl";f.textContent=e;f.style.left=(n*10+3)+"%";f.style.animationDuration=(14+n*2)+"s";f.style.animationDelay=(-n*3)+"s";document.body.appendChild(f)});
+function boom(){["⚡","✨","💡","🌟","✅","💥"].forEach((e,n)=>{for(let k=0;k<3;k++){const b=document.createElement("span");b.className="boom";b.textContent=e;b.style.setProperty("--x",(Math.random()*500-250)+"px");b.style.setProperty("--y",(Math.random()*-300-40)+"px");document.body.appendChild(b);setTimeout(()=>b.remove(),1300)}})}
+</script></body></html>
